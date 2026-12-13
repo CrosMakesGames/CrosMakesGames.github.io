@@ -449,6 +449,13 @@
 
 <script>
 const projects = [
+    {   title: "wirestring.js",
+        description: "A odd little project I have decided to put all my time into. Still in development, it is a custom Assembly lanquage, a assembler, and a realistic CPU + memory.",
+        link: "#",
+        source: "https://github.com/The-Crinux-Project/CrinuxLive-Virtual-CPU",
+        button: "",
+        color: "#BAED91"
+    },
     {   title: "Crinux CPU and Assembler",
         description: "A odd little project I have decided to put all my time into. Still in development, it is a custom Assembly lanquage, a assembler, and a realistic CPU + memory.",
         link: "#",
@@ -469,9 +476,14 @@ const projects = [
 const bubbleContainer = document.getElementById('bubbles-container');
 
 projects.forEach((p) => {
-    const card = document.createElement('a');
-    card.href = p.link;
-    card.target = "_blank";
+    const hasMainLink = p.link && p.link !== '#';
+    const card = document.createElement(hasMainLink ? 'a' : 'div');
+
+    if (hasMainLink) {
+        card.href = p.link;
+        card.target = "_blank";
+    }
+
     card.className = 'game-bubble bg-white';
     card.style.setProperty('--bubble-color', p.color);
 
@@ -479,8 +491,8 @@ projects.forEach((p) => {
         <div class="bubble-title">${p.title}</div>
         <p class="bubble-desc">${p.description}</p>
         <div class="bubble-buttons">
-            <span class="bubble-button">${p.button} &rarr;</span>
-            <span class="bubble-button bubble-button-source" onclick="event.preventDefault(); event.stopPropagation(); window.open('${p.source}', '_blank');">View Source</span>
+            ${hasMainLink ? `<span class="bubble-button">${p.button} &rarr;</span>` : ''}
+            <span class="bubble-button bubble-button-source" onclick="event.preventDefault(); event.stopPropagation(); window.open('${p.source}', '_blank');">Show Source</span>
         </div>
     `;
 
